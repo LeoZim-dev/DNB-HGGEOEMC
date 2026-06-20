@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches de révision — Brevet HGEMC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F1E4;
+  --paper-line:#E3DCC8;
+  --ink:#2A2722;
+  --ink-soft:#6B6557;
+  --hist:#B5482E;
+  --hist-soft:#F3E0D7;
+  --hist-deep:#7A2F1C;
+  --geo:#4C7A52;
+  --geo-soft:#E1ECDD;
+  --geo-deep:#345A39;
+  --emc:#395B82;
+  --emc-soft:#DEE7F0;
+  --emc-deep:#243F5C;
+  --gold:#C8973C;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size:100% 2.1rem;
+  color:var(--ink);
+  font-family:'Inter', sans-serif;
+  line-height:1.6;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 1.5rem 6rem;}
+
+/* ===== HEADER ===== */
+header.masthead{
+  position:relative;
+  padding:3.5rem 1.5rem 2.5rem;
+  text-align:center;
+  border-bottom:3px solid var(--ink);
+  margin-bottom:0;
+  background:var(--paper);
+}
+.eyebrow{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 0.8rem;
+}
+h1.title{
+  font-family:'Source Serif 4', serif;
+  font-weight:700;
+  font-size:clamp(2.1rem, 5vw, 3rem);
+  margin:0 0 0.6rem;
+  letter-spacing:-0.01em;
+}
+.title em{
+  font-style:normal;
+  color:var(--hist-deep);
+  text-decoration:underline;
+  text-decoration-color:var(--gold);
+  text-decoration-thickness:3px;
+  text-underline-offset:4px;
+}
+.subtitle{
+  font-size:1rem;
+  color:var(--ink-soft);
+  max-width:560px;
+  margin:0 auto;
+}
+.pareto-badge{
+  display:inline-flex;
+  align-items:baseline;
+  gap:0.4rem;
+  margin-top:1.4rem;
+  padding:0.5rem 1.1rem;
+  background:var(--ink);
+  color:var(--paper);
+  border-radius:100px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.78rem;
+  letter-spacing:0.02em;
+}
+.pareto-badge b{font-size:1rem; color:var(--gold);}
+
+/* ===== NAV ONGLETS ===== */
+nav.tabs{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--paper);
+  border-bottom:3px solid var(--ink);
+  display:flex;
+  justify-content:center;
+  gap:0;
+  flex-wrap:wrap;
+}
+nav.tabs a{
+  font-family:'Source Serif 4', serif;
+  font-weight:600;
+  font-size:1rem;
+  text-decoration:none;
+  padding:0.9rem 1.6rem;
+  color:var(--ink-soft);
+  border-right:1px solid var(--paper-line);
+  position:relative;
+  transition:color .15s ease, background .15s ease;
+}
+nav.tabs a:last-child{border-right:none;}
+nav.tabs a:hover{background:rgba(0,0,0,0.04); color:var(--ink);}
+nav.tabs a.hist-tab{}
+nav.tabs a.hist-tab:hover, nav.tabs a.hist-tab.active{color:var(--hist-deep); background:var(--hist-soft);}
+nav.tabs a.geo-tab:hover, nav.tabs a.geo-tab.active{color:var(--geo-deep); background:var(--geo-soft);}
+nav.tabs a.emc-tab:hover, nav.tabs a.emc-tab.active{color:var(--emc-deep); background:var(--emc-soft);}
+
+/* ===== SOMMAIRE ===== */
+.toc-section{padding:2.5rem 0 1rem;}
+.toc-section h2.matiere-title{
+  font-family:'Source Serif 4', serif;
+  font-size:1.5rem;
+  font-weight:700;
+  margin:2.5rem 0 1rem;
+  display:flex;
+  align-items:center;
+  gap:0.6rem;
+}
+.toc-section h2.matiere-title:first-child{margin-top:0;}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none;}
+.dot.hist{background:var(--hist);}
+.dot.geo{background:var(--geo);}
+.dot.emc{background:var(--emc);}
+.toc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:0.7rem;
+}
+.toc-card{
+  display:block;
+  text-decoration:none;
+  color:var(--ink);
+  background:rgba(255,255,255,0.55);
+  border:1.5px solid var(--ink);
+  border-radius:6px;
+  padding:0.85rem 1rem;
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.toc-card:hover{transform:translate(-2px,-2px); box-shadow:3px 3px 0 var(--ink);}
+.toc-card .num{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.7rem;
+  color:var(--ink-soft);
+  display:block;
+  margin-bottom:0.2rem;
+}
+.toc-card .nom{font-weight:600; font-size:0.95rem;}
+
+/* ===== FICHE CHAPITRE ===== */
+.fiche{
+  margin:3.5rem 0;
+  scroll-margin-top:5rem;
+}
+.fiche-head{
+  display:flex;
+  align-items:flex-start;
+  gap:1rem;
+  border-bottom:3px solid var(--ink);
+  padding-bottom:0.9rem;
+  margin-bottom:1.6rem;
+}
+.fiche-head .tag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.7rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:0.3rem 0.6rem;
+  border-radius:4px;
+  flex:none;
+  margin-top:0.3rem;
+  font-weight:700;
+}
+.hist .fiche-head .tag{background:var(--hist); color:#fff;}
+.geo .fiche-head .tag{background:var(--geo); color:#fff;}
+.emc .fiche-head .tag{background:var(--emc); color:#fff;}
+.fiche-head h3{
+  font-family:'Source Serif 4', serif;
+  font-size:clamp(1.3rem, 3vw, 1.7rem);
+  font-weight:700;
+  margin:0;
+  line-height:1.25;
+}
+.fiche-head .annees{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.85rem;
+  color:var(--ink-soft);
+  display:block;
+  margin-top:0.15rem;
+}
+
+/* frise chrono */
+.frise{
+  display:flex;
+  overflow-x:auto;
+  gap:0;
+  margin-bottom:1.8rem;
+  padding-bottom:0.5rem;
+  position:relative;
+}
+.frise::-webkit-scrollbar{height:5px;}
+.frise::-webkit-scrollbar-thumb{background:var(--paper-line); border-radius:10px;}
+.frise-item{
+  flex:none;
+  min-width:128px;
+  text-align:center;
+  position:relative;
+  padding:0 0.5rem;
+}
+.frise-item:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top:7px;
+  right:-2px;
+  width:calc(100% - 4px);
+  height:2px;
+  background:var(--ink);
+  opacity:0.25;
+}
+.frise-item .pt{
+  width:14px;height:14px;border-radius:50%;
+  margin:0 auto 0.5rem;
+  border:3px solid var(--ink);
+  position:relative; z-index:2;
+}
+.hist .frise-item .pt{background:var(--hist-soft); border-color:var(--hist);}
+.geo .frise-item .pt{background:var(--geo-soft); border-color:var(--geo);}
+.emc .frise-item .pt{background:var(--emc-soft); border-color:var(--emc);}
+.frise-item .an{
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:0.95rem;
+}
+.frise-item .lbl{
+  font-size:0.74rem;
+  color:var(--ink-soft);
+  display:block;
+  margin-top:0.15rem;
+  line-height:1.3;
+}
+
+/* grille 3 blocs : perso / voc / pareto */
+.bloc-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  margin-bottom:1.4rem;
+}
+@media (max-width:640px){ .bloc-grid{grid-template-columns:1fr;} }
+
+.card{
+  background:rgba(255,255,255,0.6);
+  border:1.5px solid var(--ink);
+  border-radius:8px;
+  padding:1.1rem 1.2rem;
+}
+.card h4{
+  font-family:'JetBrains Mono', monospace;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  font-size:0.72rem;
+  margin:0 0 0.7rem;
+  display:flex;
+  align-items:center;
+  gap:0.4rem;
+  color:var(--ink-soft);
+}
+.hist .card h4{color:var(--hist-deep);}
+.geo .card h4{color:var(--geo-deep);}
+.emc .card h4{color:var(--emc-deep);}
+
+ul.perso-list{list-style:none; margin:0; padding:0;}
+ul.perso-list li{
+  padding:0.4rem 0;
+  border-bottom:1px dashed var(--paper-line);
+  font-size:0.92rem;
+}
+ul.perso-list li:last-child{border-bottom:none;}
+ul.perso-list li b{display:block; font-size:0.95rem;}
+ul.perso-list li span{color:var(--ink-soft); font-size:0.85rem;}
+
+.voc-list{margin:0; padding:0;}
+.voc-list dt{
+  font-weight:700;
+  font-size:0.92rem;
+  margin-top:0.55rem;
+}
+.voc-list dt:first-child{margin-top:0;}
+.voc-list dd{
+  margin:0.1rem 0 0;
+  font-size:0.85rem;
+  color:var(--ink-soft);
+}
+
+.pareto-card{
+  grid-column:1 / -1;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+}
+.pareto-card h4{color:var(--gold) !important;}
+.pareto-card ol{margin:0; padding-left:1.2rem;}
+.pareto-card li{margin-bottom:0.4rem; font-size:0.93rem;}
+.pareto-card li b{color:#fff;}
+
+.bilan{
+  border-left:4px solid var(--ink);
+  background:rgba(255,255,255,0.4);
+  padding:1rem 1.3rem;
+  margin-top:0.2rem;
+  font-size:0.95rem;
+  position:relative;
+}
+.hist .bilan{border-left-color:var(--hist);}
+.geo .bilan{border-left-color:var(--geo);}
+.emc .bilan{border-left-color:var(--emc);}
+.bilan .bilan-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  display:block;
+  margin-bottom:0.4rem;
+  font-weight:700;
+}
+.hist .bilan .bilan-label{color:var(--hist-deep);}
+.geo .bilan .bilan-label{color:var(--geo-deep);}
+.emc .bilan .bilan-label{color:var(--emc-deep);}
+
+.back-top{
+  display:inline-block;
+  margin-top:1.5rem;
+  font-family:'JetBrains Mono', monospace;
+  font-size:0.75rem;
+  color:var(--ink-soft);
+  text-decoration:none;
+  border-bottom:1px dotted var(--ink-soft);
+}
+.back-top:hover{color:var(--ink);}
+
+footer{
+  text-align:center;
+  padding:3rem 1.5rem 1rem;
+  color:var(--ink-soft);
+  font-size:0.8rem;
+  border-top:3px solid var(--ink);
+  margin-top:2rem;
+}
+
+@media print{
+  nav.tabs{display:none;}
+  body{background:#fff;}
+  .fiche{break-inside:avoid; page-break-after:always;}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="eyebrow">Brevet des collèges — session 2027</p>
+  <h1 class="title">Histoire · Géo · <em>EMC</em></h1>
+  <p class="subtitle">Une fiche par chapitre. L'essentiel qui revient le plus souvent à l'épreuve : dates, personnages, vocabulaire, bilan.</p>
+  <div class="pareto-badge">Loi de Pareto&nbsp;: <b>20%</b> du cours pour <b>80%</b> des points</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#sommaire" class="active">Sommaire</a>
+  <a href="#hist-1" class="hist-tab">Histoire</a>
+  <a href="#geo-1" class="geo-tab">Géographie</a>
+  <a href="#emc-1" class="emc-tab">EMC</a>
+</nav>
+
+<div class="wrap">
+
+<section class="toc-section" id="sommaire">
+
+  <h2 class="matiere-title"><span class="dot hist"></span>Histoire</h2>
+  <div class="toc-grid">
+    <a class="toc-card" href="#hist-1"><span class="num">CH.1 · 1914–1918</span><span class="nom">La Première Guerre mondiale</span></a>
+    <a class="toc-card" href="#hist-2"><span class="num">CH.2 · 1939–1945</span><span class="nom">La Seconde Guerre mondiale, le génocide des Juifs et des Tziganes</span></a>
+    <a class="toc-card" href="#hist-3"><span class="num">CH.3 · 1945–1975</span><span class="nom">La France : une nouvelle place dans le monde</span></a>
+    <a class="toc-card" href="#hist-4"><span class="num">CH.4 · 1958–auj.</span><span class="nom">La Ve République, de de Gaulle à aujourd'hui</span></a>
+    <a class="toc-card" href="#hist-5"><span class="num">CH.5 · 1947–1991</span><span class="nom">Un monde bipolaire : la guerre froide</span></a>
+    <a class="toc-card" href="#hist-6"><span class="num">CH.6 · 1945–1962</span><span class="nom">Colonisation et décolonisation</span></a>
+    <a class="toc-card" href="#hist-7"><span class="num">CH.7 · 1945–auj.</span><span class="nom">Société, culture et politique en France</span></a>
+  </div>
+
+  <h2 class="matiere-title"><span class="dot geo"></span>Géographie</h2>
+  <div class="toc-grid">
+    <a class="toc-card" href="#geo-1"><span class="num">CH.1</span><span class="nom">Les espaces productifs en France</span></a>
+    <a class="toc-card" href="#geo-2"><span class="num">CH.2</span><span class="nom">Aménager pour répondre aux enjeux du développement durable</span></a>
+    <a class="toc-card" href="#geo-3"><span class="num">CH.3</span><span class="nom">La France et l'Union européenne dans la mondialisation</span></a>
+    <a class="toc-card" href="#geo-4"><span class="num">CH.4</span><span class="nom">Pourquoi et comment aménager le territoire ?</span></a>
+  </div>
+
+  <h2 class="matiere-title"><span class="dot emc"></span>EMC</h2>
+  <div class="toc-grid">
+    <a class="toc-card" href="#emc-1"><span class="num">CH.1</span><span class="nom">Valeurs, principes et symboles de la République</span></a>
+    <a class="toc-card" href="#emc-2"><span class="num">CH.2</span><span class="nom">La défense et la sécurité nationale</span></a>
+    <a class="toc-card" href="#emc-3"><span class="num">CH.3</span><span class="nom">Citoyenneté, médias et information</span></a>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- HISTOIRE 1 -->
+<!-- ============================================================ -->
+<article class="fiche hist" id="hist-1">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>La Première Guerre mondiale</h3>
+      <span class="annees">1914 – 1918 · « la Grande Guerre »</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1914</span><span class="lbl">Assassinat de Sarajevo, début du conflit</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1915–16</span><span class="lbl">Génocide arménien · bataille de Verdun</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1917</span><span class="lbl">Entrée en guerre des États-Unis</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">11 nov. 1918</span><span class="lbl">Armistice</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1919</span><span class="lbl">Traité de Versailles</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Georges Clemenceau</b><span>Président du Conseil français, surnommé « le Tigre », mène la France à la victoire</span></li>
+        <li><b>Philippe Pétain</b><span>Général vainqueur à Verdun, héros militaire de 1916</span></li>
+        <li><b>Raymond Poincaré</b><span>Président de la République durant la guerre</span></li>
+        <li><b>Woodrow Wilson</b><span>Président des États-Unis, ses « 14 points » inspirent la paix de 1919</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Guerre totale</dt><dd>mobilise toutes les ressources d'un pays : soldats, économie, civils, propagande</dd>
+        <dt>Poilu</dt><dd>surnom du soldat français des tranchées</dd>
+        <dt>Tranchée</dt><dd>fossé fortifié où vivent les soldats sur le front</dd>
+        <dt>Génocide</dt><dd>extermination planifiée d'un groupe en raison de son identité</dd>
+        <dt>Armistice</dt><dd>accord qui met fin aux combats, sans être un traité de paix</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Les causes du conflit</b> : système d'alliances rivales (Triple Entente / Triple Alliance) + assassinat de l'archiduc François-Ferdinand à Sarajevo.</li>
+      <li><b>La notion de « guerre totale »</b> : à savoir définir et illustrer (mobilisation des civils, de l'industrie, de l'empire colonial).</li>
+      <li><b>Verdun (1916)</b> : symbole de la violence de masse et de l'enlisement dans les tranchées.</li>
+      <li><b>Le génocide des Arméniens (1915)</b> : premier génocide du XXe siècle, perpétré par l'Empire ottoman.</li>
+      <li><b>Les conséquences</b> : bilan humain énorme, traité de Versailles, redécoupage des frontières en Europe.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La Première Guerre mondiale (1914–1918) oppose la Triple Entente (France, Royaume-Uni, Russie puis États-Unis) aux empires centraux. C'est la première « guerre totale » de l'histoire : elle mobilise les soldats dans des tranchées (Verdun), mais aussi l'arrière, l'économie et les civils. Elle s'accompagne du premier génocide du siècle, celui des Arméniens. Elle s'achève par l'armistice du 11 novembre 1918 et le traité de Versailles (1919), qui redessine la carte de l'Europe et impose de lourdes sanctions à l'Allemagne — un terreau pour les tensions à venir.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 2 -->
+<article class="fiche hist" id="hist-2">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>La Seconde Guerre mondiale, le génocide des Juifs et des Tziganes</h3>
+      <span class="annees">1939 – 1945</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1939</span><span class="lbl">Invasion de la Pologne, début de la guerre</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1940</span><span class="lbl">Défaite française, régime de Vichy (Pétain)</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">18 juin 1940</span><span class="lbl">Appel du général de Gaulle</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1942</span><span class="lbl">Conférence de Wannsee, rafle du Vél' d'Hiv</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">6 juin 1944</span><span class="lbl">Débarquement de Normandie</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1945</span><span class="lbl">Capitulations allemande (mai) et japonaise (août)</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Adolf Hitler</b><span>Chancelier puis dictateur nazi, responsable de la Shoah</span></li>
+        <li><b>Philippe Pétain</b><span>Chef de l'État français de Vichy, politique de collaboration</span></li>
+        <li><b>Charles de Gaulle</b><span>Chef de la France libre, appel du 18 juin 1940 depuis Londres</span></li>
+        <li><b>Jean Moulin</b><span>Unifie les réseaux de Résistance intérieure (CNR, 1943)</span></li>
+        <li><b>Winston Churchill</b><span>Premier ministre britannique, figure de la résistance aux nazis</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Shoah</dt><dd>extermination des Juifs d'Europe par les nazis (~6 millions de morts)</dd>
+        <dt>Collaboration</dt><dd>coopération du régime de Vichy avec l'occupant allemand</dd>
+        <dt>Résistance</dt><dd>actions clandestines contre l'occupant et Vichy</dd>
+        <dt>Camp de concentration / d'extermination</dt><dd>lieux d'internement, de travail forcé ou de mise à mort (ex. Auschwitz)</dd>
+        <dt>Antisémitisme</dt><dd>hostilité ou discrimination envers les Juifs</dd>
+        <dt>STO</dt><dd>Service du travail obligatoire imposé par Vichy en Allemagne</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>La France de Vichy</b> : Pétain, collaboration d'État (lois antijuives, rafles comme le Vél' d'Hiv).</li>
+      <li><b>La Résistance</b> : de Gaulle (appel du 18 juin), Jean Moulin, actions de la Résistance intérieure et extérieure.</li>
+      <li><b>La Shoah</b> : étapes de la persécution → ghettos → camps de concentration → extermination dans les camps comme Auschwitz. Savoir analyser un témoignage ou un document d'archive.</li>
+      <li><b>Une guerre d'anéantissement</b> : bombardements de civils, bombes atomiques sur Hiroshima/Nagasaki (1945).</li>
+      <li><b>Sortie de guerre</b> : bilan humain (50-60 millions de morts), procès de Nuremberg, naissance de l'ONU.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La Seconde Guerre mondiale est une guerre d'anéantissement marquée par la volonté nazie d'exterminer les Juifs et les Tziganes d'Europe : c'est la Shoah, génocide perpétré dans les ghettos puis les camps d'extermination. En France occupée, le régime de Vichy dirigé par Pétain collabore avec l'occupant, tandis que la Résistance, incarnée par de Gaulle et Jean Moulin, refuse la défaite et l'occupation. La guerre se termine en 1945 avec la défaite de l'Allemagne nazie puis du Japon (bombes atomiques), laissant un bilan humain catastrophique et donnant naissance à l'ONU pour éviter qu'un tel conflit ne se reproduise.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 3 -->
+<article class="fiche hist" id="hist-3">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>La France : une nouvelle place dans le monde</h3>
+      <span class="annees">1945 – 1975 · les Trente Glorieuses</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1944–45</span><span class="lbl">Vote des femmes, Sécurité sociale créée</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1945–1975</span><span class="lbl">Trente Glorieuses : forte croissance économique</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1957</span><span class="lbl">Traité de Rome, la France co-fonde la CEE</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1968</span><span class="lbl">Mai 68 : crise sociale et culturelle</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1973</span><span class="lbl">Choc pétrolier, fin des Trente Glorieuses</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Charles de Gaulle</b><span>Chef du Gouvernement provisoire en 1944-46, modernise l'État</span></li>
+        <li><b>Jean Monnet</b><span>« Père » de la construction européenne, plan de modernisation</span></li>
+        <li><b>Simone Veil</b><span>Survivante de la Shoah, ministre, loi sur l'IVG (1975)</span></li>
+        <li><b>Robert Schuman</b><span>Initiateur de la déclaration fondant la CECA (1950)</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Trente Glorieuses</dt><dd>période de forte croissance économique en France (1945-1975)</dd>
+        <dt>État-providence</dt><dd>l'État protège les citoyens (Sécurité sociale, retraites, allocations)</dd>
+        <dt>Société de consommation</dt><dd>accès massif des ménages aux biens (électroménager, voiture...)</dd>
+        <dt>Baby-boom</dt><dd>forte hausse des naissances après 1945</dd>
+        <dt>CEE</dt><dd>Communauté économique européenne, ancêtre de l'Union européenne (1957)</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Les Trente Glorieuses</b> : définir la notion, savoir citer 2-3 transformations (consommation, urbanisation, place des femmes).</li>
+      <li><b>La construction de l'État social</b> : Sécurité sociale (1945), à relier au programme du Conseil national de la Résistance.</li>
+      <li><b>L'évolution de la place des femmes</b> : droit de vote (1944), loi Veil (1975), entrée massive sur le marché du travail.</li>
+      <li><b>La construction européenne</b> : rôle moteur de la France et de l'Allemagne (Monnet, Schuman), étapes CECA → CEE.</li>
+      <li><b>Mai 1968</b> : crise sociale et culturelle, contestation de l'autorité.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Entre 1945 et 1975, la France connaît les Trente Glorieuses : une croissance économique forte qui transforme la société en société de consommation et d'abondance. L'État met en place une protection sociale étendue (Sécurité sociale) issue des idéaux de la Résistance. La place des femmes évolue (droit de vote en 1944, loi Veil en 1975) et le pays s'engage dans la construction européenne dès 1957. Cette période s'achève avec le choc pétrolier de 1973, qui marque le retour du chômage et de la crise économique.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 4 -->
+<article class="fiche hist" id="hist-4">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>La Ve République, de de Gaulle à aujourd'hui</h3>
+      <span class="annees">1958 – aujourd'hui</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1958</span><span class="lbl">Constitution de la Ve République</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1962</span><span class="lbl">Élection du président au suffrage universel direct</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1981</span><span class="lbl">Élection de François Mitterrand, alternance</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">2000</span><span class="lbl">Quinquennat (mandat de 5 ans) adopté</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Charles de Gaulle</b><span>Fondateur et premier président de la Ve République (1959-1969)</span></li>
+        <li><b>François Mitterrand</b><span>Premier président de gauche de la Ve République (1981)</span></li>
+        <li><b>Michel Debré</b><span>Principal rédacteur de la Constitution de 1958</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Constitution</dt><dd>texte fondamental qui organise les pouvoirs de l'État</dd>
+        <dt>Suffrage universel direct</dt><dd>tous les citoyens majeurs votent directement (président depuis 1962)</dd>
+        <dt>Séparation des pouvoirs</dt><dd>exécutif, législatif, judiciaire sont distincts</dd>
+        <dt>Cohabitation</dt><dd>président et premier ministre de tendances politiques opposées</dd>
+        <dt>Référendum</dt><dd>vote direct des citoyens sur une question précise</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Le contexte de fondation</b> : crise du régime précédent (instabilité de la IVe République, guerre d'Algérie) → retour de de Gaulle.</li>
+      <li><b>Les pouvoirs du président</b> : un président fort, chef de l'exécutif, élu au suffrage universel direct depuis 1962.</li>
+      <li><b>Schéma des institutions</b> : président / premier ministre / Assemblée nationale / Sénat — à savoir légender.</li>
+      <li><b>L'alternance politique</b> : capacité du régime à changer de majorité sans crise (1981, 2017...).</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Fondée par Charles de Gaulle en 1958 dans un contexte de crise politique, la Ve République met en place un régime semi-présidentiel doté d'un exécutif fort. Depuis 1962, le président est élu au suffrage universel direct, ce qui en fait la clé de voûte des institutions. Le régime a su évoluer (passage au quinquennat en 2000) et a montré sa stabilité en traversant plusieurs alternances politiques sans crise majeure, contrairement à la IVe République qu'il a remplacée.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 5 -->
+<article class="fiche hist" id="hist-5">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>Un monde bipolaire : la guerre froide</h3>
+      <span class="annees">1947 – 1991</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1947</span><span class="lbl">Doctrine Truman, début de la guerre froide</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1948–49</span><span class="lbl">Blocus de Berlin</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1961</span><span class="lbl">Construction du mur de Berlin</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1962</span><span class="lbl">Crise des missiles de Cuba</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">9 nov. 1989</span><span class="lbl">Chute du mur de Berlin</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1991</span><span class="lbl">Dissolution de l'URSS</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Harry Truman</b><span>Président américain, doctrine d'endiguement du communisme (1947)</span></li>
+        <li><b>Joseph Staline</b><span>Dirigeant soviétique au début de la guerre froide</span></li>
+        <li><b>John F. Kennedy</b><span>Président américain pendant la crise des missiles de Cuba (1962)</span></li>
+        <li><b>Mikhaïl Gorbatchev</b><span>Dernier dirigeant de l'URSS, réformes menant à sa dissolution</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Guerre froide</dt><dd>affrontement indirect entre USA et URSS, sans conflit armé direct</dd>
+        <dt>Bipolarisation</dt><dd>le monde organisé autour de deux blocs rivaux</dd>
+        <dt>Rideau de fer</dt><dd>frontière idéologique séparant l'Europe de l'Ouest et de l'Est</dd>
+        <dt>Course aux armements</dt><dd>compétition militaire et nucléaire entre les deux blocs</dd>
+        <dt>Coexistence pacifique</dt><dd>tentative de limiter les tensions sans renoncer à la rivalité</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>La carte du monde bipolaire</b> : savoir localiser les deux blocs (OTAN / pacte de Varsovie), l'Allemagne et Berlin divisés.</li>
+      <li><b>Berlin, symbole de la guerre froide</b> : blocus (1948), mur (1961), chute du mur (1989) — la chronologie est très demandée.</li>
+      <li><b>La crise de Cuba (1962)</b> : exemple-clé d'un conflit indirect qui a failli devenir nucléaire.</li>
+      <li><b>La fin de la guerre froide</b> : réformes de Gorbatchev, chute du mur, dissolution de l'URSS en 1991.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    De 1947 à 1991, le monde est organisé autour de deux blocs rivaux, les États-Unis et l'URSS, qui s'affrontent sans jamais entrer en guerre directe : c'est la guerre froide. Berlin, divisée par un mur de 1961 à 1989, en est le symbole le plus fort, tout comme la crise des missiles de Cuba en 1962 qui a fait craindre une guerre nucléaire. La chute du mur de Berlin en 1989 puis la dissolution de l'URSS en 1991 mettent fin à ce monde bipolaire et ouvrent la voie à la mondialisation.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 6 -->
+<article class="fiche hist" id="hist-6">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>Colonisation et décolonisation</h3>
+      <span class="annees">1945 – 1962 · le cas algérien</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1945</span><span class="lbl">Massacre de Sétif (Algérie)</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1954</span><span class="lbl">Indépendance de l'Indochine · début de la guerre d'Algérie</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1955</span><span class="lbl">Conférence de Bandung (pays non-alignés)</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1962</span><span class="lbl">Accords d'Évian, indépendance de l'Algérie</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Ahmed Ben Bella</b><span>Figure du FLN, premier président de l'Algérie indépendante</span></li>
+        <li><b>Charles de Gaulle</b><span>Reconnaît l'indépendance algérienne par les accords d'Évian (1962)</span></li>
+        <li><b>Ho Chi Minh</b><span>Leader indépendantiste vietnamien</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Décolonisation</dt><dd>processus d'accession à l'indépendance des colonies</dd>
+        <dt>FLN</dt><dd>Front de libération nationale, mouvement indépendantiste algérien</dd>
+        <dt>Pied-noir</dt><dd>Français d'Algérie rapatrié en France après 1962</dd>
+        <dt>Harki</dt><dd>Algérien engagé aux côtés de l'armée française pendant la guerre</dd>
+        <dt>Non-alignement</dt><dd>refus de choisir entre les deux blocs de la guerre froide</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Les causes de la décolonisation</b> : affirmation des nationalismes, affaiblissement des empires coloniaux après 1945.</li>
+      <li><b>La guerre d'Algérie (1954-1962)</b> : cas le plus fréquemment interrogé — violence du conflit, rôle du FLN, accords d'Évian.</li>
+      <li><b>Les conséquences en France</b> : rapatriement des pieds-noirs, mémoire douloureuse encore vive aujourd'hui.</li>
+      <li><b>Le mouvement des non-alignés</b> : tentative des nouveaux États de s'émanciper des deux blocs (Bandung, 1955).</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Après 1945, les colonies françaises et britanniques réclament leur indépendance, portées par des mouvements nationalistes. Le cas algérien est le plus marquant : la guerre d'Algérie (1954-1962), très violente, oppose le FLN à l'armée française, et s'achève par les accords d'Évian qui reconnaissent l'indépendance du pays. Cette décolonisation laisse des traces profondes, en France comme dans les anciennes colonies, et participe à la formation d'un « tiers-monde » qui cherche à se démarquer des deux blocs de la guerre froide.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- HISTOIRE 7 -->
+<article class="fiche hist" id="hist-7">
+  <div class="fiche-head">
+    <span class="tag">Histoire</span>
+    <div>
+      <h3>Société, culture et politique en France</h3>
+      <span class="annees">1945 – aujourd'hui</span>
+    </div>
+  </div>
+
+  <div class="frise">
+    <div class="frise-item"><div class="pt"></div><span class="an">1944</span><span class="lbl">Droit de vote des femmes</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1960s-70s</span><span class="lbl">Immigration de travail, regroupement familial</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">1981</span><span class="lbl">Lois de décentralisation, abolition de la peine de mort</span></div>
+    <div class="frise-item"><div class="pt"></div><span class="an">2000s</span><span class="lbl">Essor d'internet et des réseaux sociaux</span></div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Personnages clés</h4>
+      <ul class="perso-list">
+        <li><b>Simone de Beauvoir</b><span>Figure du féminisme français, « Le Deuxième Sexe »</span></li>
+        <li><b>Simone Veil</b><span>Loi sur la légalisation de l'IVG (1975)</span></li>
+        <li><b>François Mitterrand</b><span>Abolition de la peine de mort (1981)</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Immigration</dt><dd>installation durable de personnes nées à l'étranger</dd>
+        <dt>Médias de masse</dt><dd>télévision, presse, puis internet, touchant un large public</dd>
+        <dt>Parité</dt><dd>égal accès des femmes et des hommes aux responsabilités</dd>
+        <dt>Laïcité</dt><dd>séparation de l'État et des religions (loi de 1905)</dd>
+        <dt>Décentralisation</dt><dd>transfert de compétences de l'État vers les collectivités locales</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>L'évolution de la place des femmes</b> : droit de vote, loi Veil, parité — thème transversal très fréquent.</li>
+      <li><b>L'histoire de l'immigration</b> : vagues successives, rôle dans la reconstruction et les Trente Glorieuses.</li>
+      <li><b>Le rôle des médias</b> : passage de la presse écrite à la télévision puis à internet, enjeux d'information.</li>
+      <li><b>Les grandes lois de société</b> : peine de mort (1981), IVG (1975), PACS/mariage pour tous (souvent en lien avec l'EMC).</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Depuis 1945, la société française connaît de profondes transformations : la place des femmes progresse (droit de vote en 1944, loi Veil en 1975), l'immigration façonne la population et l'économie du pays, et les médias se transforment radicalement, de la presse écrite à internet. Ces évolutions s'accompagnent de grandes réformes politiques et sociales (décentralisation, abolition de la peine de mort) qui redéfinissent les rapports entre l'État, les citoyens et les territoires.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+
+<!-- ============================================================ -->
+<!-- GÉOGRAPHIE 1 -->
+<!-- ============================================================ -->
+<article class="fiche geo" id="geo-1">
+  <div class="fiche-head">
+    <span class="tag">Géographie</span>
+    <div>
+      <h3>Les espaces productifs en France</h3>
+      <span class="annees">Agricoles · industriels · touristiques</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Lieux / repères clés</h4>
+      <ul class="perso-list">
+        <li><b>La Beauce</b><span>Grande région de céréaliculture intensive (espace agricole productiviste)</span></li>
+        <li><b>La vallée de la Seine / Le Havre</b><span>Espace industriel et portuaire majeur</span></li>
+        <li><b>La Côte d'Azur / les Alpes</b><span>Espaces touristiques emblématiques (littoral et montagne)</span></li>
+        <li><b>Toulouse (aéronautique)</b><span>Exemple d'espace industriel de haute technologie</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Espace productif</dt><dd>territoire aménagé pour produire des richesses (agriculture, industrie, tourisme)</dd>
+        <dt>Agriculture productiviste</dt><dd>recherche du rendement maximal, forte mécanisation</dd>
+        <dt>Filière</dt><dd>ensemble des étapes de production d'un bien, de la matière première au produit fini</dd>
+        <dt>Zone industrialo-portuaire (ZIP)</dt><dd>espace combinant port et industries lourdes</dd>
+        <dt>Tourisme de masse</dt><dd>fréquentation touristique à très grande échelle, concentrée dans le temps et l'espace</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Les 3 types d'espaces productifs</b> : savoir donner un exemple précis et localisé pour chacun (agricole, industriel, touristique).</li>
+      <li><b>La carte de France des espaces productifs</b> : exercice quasi systématique — localiser et légender (façades maritimes, grandes plaines céréalières, métropoles industrielles).</li>
+      <li><b>Les transformations de l'agriculture française</b> : mécanisation, intensification, mais aussi circuits courts et agriculture biologique.</li>
+      <li><b>Le poids du tourisme</b> : la France, 1ère destination touristique mondiale — savoir le justifier (patrimoine, littoral, montagne).</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La France dispose de trois grands types d'espaces productifs : des espaces agricoles puissants et mécanisés (la Beauce pour les céréales), des espaces industriels souvent liés aux façades maritimes et aux grandes métropoles (vallée de la Seine, Toulouse), et des espaces touristiques majeurs qui font du pays la première destination touristique mondiale (littoraux, montagnes, patrimoine). Ces espaces sont en constante évolution, marqués par la mondialisation, la concurrence internationale et les enjeux de développement durable.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- GÉOGRAPHIE 2 -->
+<article class="fiche geo" id="geo-2">
+  <div class="fiche-head">
+    <span class="tag">Géographie</span>
+    <div>
+      <h3>Aménager pour répondre aux enjeux du développement durable</h3>
+      <span class="annees">Échelle locale, nationale, mondiale</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Lieux / repères clés</h4>
+      <ul class="perso-list">
+        <li><b>Bangladesh / petits États insulaires</b><span>Territoires très exposés à la montée des eaux</span></li>
+        <li><b>Parcs naturels régionaux (France)</b><span>Exemples d'aménagement durable du territoire</span></li>
+        <li><b>Métropoles « vertes »</b><span>Ex. trame verte, transports en commun propres, ex. Strasbourg</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Développement durable</dt><dd>développement qui répond aux besoins présents sans compromettre les générations futures</dd>
+        <dt>Aménagement</dt><dd>action volontaire pour transformer et organiser un territoire</dd>
+        <dt>Risque (naturel / technologique)</dt><dd>danger potentiel pour les populations et leur environnement</dd>
+        <dt>Changement climatique</dt><dd>modification durable du climat liée notamment aux activités humaines</dd>
+        <dt>Transition énergétique</dt><dd>passage des énergies fossiles vers des énergies renouvelables</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Le triptyque du développement durable</b> : économique / social / environnemental — à mobiliser dans toute analyse de document.</li>
+      <li><b>Un exemple d'aménagement durable</b> à connaître en détail (parc naturel, transport propre, gestion de l'eau).</li>
+      <li><b>Les risques liés au changement climatique</b> : montée des eaux, événements extrêmes, inégale exposition des territoires (Nord / Sud).</li>
+      <li><b>Les acteurs de l'aménagement</b> : État, collectivités, citoyens, ONG, entreprises — savoir les identifier dans un document.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Face au changement climatique et à la croissance démographique, les territoires doivent être aménagés selon les principes du développement durable, qui concilie développement économique, justice sociale et protection de l'environnement. Les espaces sont inégalement exposés aux risques (montée des eaux, catastrophes naturelles), ce qui pousse acteurs publics et privés à agir à toutes les échelles, de la commune à l'ONU, pour adapter les territoires et limiter leur vulnérabilité.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- GÉOGRAPHIE 3 -->
+<article class="fiche geo" id="geo-3">
+  <div class="fiche-head">
+    <span class="tag">Géographie</span>
+    <div>
+      <h3>La France et l'Union européenne dans la mondialisation</h3>
+      <span class="annees">Territoires, échanges, influence</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Lieux / repères clés</h4>
+      <ul class="perso-list">
+        <li><b>Paris</b><span>Métropole mondiale, ville globale française</span></li>
+        <li><b>Le Havre / Marseille</b><span>Grandes façades portuaires connectées au monde</span></li>
+        <li><b>Les DROM-COM</b><span>Territoires ultramarins, présence française dans plusieurs océans</span></li>
+        <li><b>Bruxelles</b><span>Siège des institutions de l'Union européenne</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Mondialisation</dt><dd>mise en relation des territoires du monde par les échanges</dd>
+        <dt>Ville mondiale / métropole</dt><dd>ville qui exerce une influence à l'échelle internationale</dd>
+        <dt>DROM-COM</dt><dd>territoires français situés hors de la métropole (outre-mer)</dd>
+        <dt>Union européenne (UE)</dt><dd>union politique et économique de pays européens</dd>
+        <dt>Espace Schengen</dt><dd>zone de libre circulation des personnes en Europe</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Paris, ville mondiale</b> : savoir justifier ce statut (poids économique, culturel, politique).</li>
+      <li><b>Le rôle des DROM-COM</b> : ils donnent à la France une présence mondiale (zone économique exclusive, façades maritimes multiples).</li>
+      <li><b>La place de la France dans l'UE</b> : un des pays moteurs, bénéficie du marché unique et de la PAC.</li>
+      <li><b>Les inégalités territoriales face à la mondialisation</b> : métropoles très connectées vs territoires plus en marge.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La France est une puissance intégrée à la mondialisation grâce à Paris, ville mondiale, à ses grandes façades portuaires et à ses territoires ultramarins (DROM-COM) qui lui donnent une présence sur plusieurs océans. Elle est également un pays moteur de l'Union européenne, dont elle partage le marché unique et les politiques communes. Mais cette intégration est inégale selon les territoires : certaines métropoles sont très connectées au monde, alors que d'autres espaces, plus ruraux ou périphériques, restent en marge de la mondialisation.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- GÉOGRAPHIE 4 -->
+<article class="fiche geo" id="geo-4">
+  <div class="fiche-head">
+    <span class="tag">Géographie</span>
+    <div>
+      <h3>Pourquoi et comment aménager le territoire ?</h3>
+      <span class="annees">Mobilités, transports, fractures territoriales</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Lieux / repères clés</h4>
+      <ul class="perso-list">
+        <li><b>Le Grand Paris</b><span>Projet d'aménagement métropolitain majeur (transports, logement)</span></li>
+        <li><b>LGV (lignes à grande vitesse)</b><span>Réseau structurant les mobilités à l'échelle nationale</span></li>
+        <li><b>Zones rurales isolées</b><span>Territoires touchés par la désertification des services publics</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Aménagement du territoire</dt><dd>actions publiques visant à corriger les inégalités entre territoires</dd>
+        <dt>Fracture territoriale</dt><dd>inégalité d'accès aux services et aux infrastructures selon le lieu de vie</dd>
+        <dt>Métropolisation</dt><dd>concentration croissante des populations et des activités dans les grandes villes</dd>
+        <dt>Désertification médicale</dt><dd>manque de médecins et de services de santé dans certains territoires</dd>
+        <dt>Collectivité territoriale</dt><dd>commune, département, région — acteurs locaux de l'aménagement</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Le constat des inégalités territoriales</b> : opposition villes / campagnes, centres / périphéries — base de toute analyse de document.</li>
+      <li><b>Les acteurs et leurs échelles d'action</b> : État (politiques nationales), région, département, commune, Union européenne (fonds régionaux).</li>
+      <li><b>Un exemple d'aménagement</b> à détailler (LGV, Grand Paris, désenclavement rural).</li>
+      <li><b>Le lien avec le développement durable et la mondialisation</b> : aménager pour réduire les fractures tout en restant compétitif.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La France connaît de fortes inégalités territoriales entre métropoles dynamiques et territoires ruraux ou périphériques moins connectés, parfois marqués par la désertification des services publics. Pour réduire ces fractures, l'État et les collectivités territoriales mettent en œuvre des politiques d'aménagement à différentes échelles : grands projets de transport (LGV, Grand Paris), soutien aux territoires ruraux, ou encore programmes financés par l'Union européenne. L'objectif est de concilier compétitivité économique et équité entre tous les territoires.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+
+<!-- ============================================================ -->
+<!-- EMC 1 -->
+<!-- ============================================================ -->
+<article class="fiche emc" id="emc-1">
+  <div class="fiche-head">
+    <span class="tag">EMC</span>
+    <div>
+      <h3>Valeurs, principes et symboles de la République</h3>
+      <span class="annees">Liberté, égalité, fraternité, laïcité</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Repères clés</h4>
+      <ul class="perso-list">
+        <li><b>1789</b><span>Déclaration des droits de l'Homme et du citoyen</span></li>
+        <li><b>1905</b><span>Loi de séparation des Églises et de l'État (laïcité)</span></li>
+        <li><b>1958</b><span>« Liberté, Égalité, Fraternité » inscrite dans la Constitution comme devise</span></li>
+        <li><b>Marianne</b><span>Figure allégorique de la République française</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>République</dt><dd>régime où le pouvoir appartient au peuple, exercé par des représentants élus</dd>
+        <dt>Laïcité</dt><dd>neutralité de l'État envers les religions, liberté de croire ou non</dd>
+        <dt>Citoyenneté</dt><dd>statut donnant des droits et des devoirs dans une communauté politique</dd>
+        <dt>Droits de l'Homme</dt><dd>droits fondamentaux reconnus à tout être humain</dd>
+        <dt>Devise / symbole</dt><dd>élément représentant l'identité de la République (drapeau, hymne, Marianne)</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Définir précisément la laïcité</b> : neutralité de l'État + liberté de conscience — confusion fréquente à éviter.</li>
+      <li><b>Connaître les symboles de la République</b> et savoir les identifier dans un document (drapeau, devise, Marianne, hymne).</li>
+      <li><b>Relier valeurs et textes fondateurs</b> : Déclaration de 1789, Constitution de 1958.</li>
+      <li><b>Savoir illustrer une valeur</b> (égalité, fraternité) à partir d'un exemple concret de la vie civique.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La République française repose sur des valeurs fondatrices, liberté, égalité, fraternité, inscrites dans la devise nationale, et sur un principe essentiel, la laïcité, qui garantit la neutralité de l'État envers les religions et la liberté de conscience de chacun depuis la loi de 1905. Ces valeurs s'incarnent dans des symboles partagés (le drapeau, Marianne, l'hymne national) et dans des textes fondateurs comme la Déclaration des droits de l'Homme et du citoyen de 1789, qui continuent de structurer la citoyenneté aujourd'hui.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- EMC 2 -->
+<article class="fiche emc" id="emc-2">
+  <div class="fiche-head">
+    <span class="tag">EMC</span>
+    <div>
+      <h3>La défense et la sécurité nationale</h3>
+      <span class="annees">Défense nationale, sécurité collective</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Repères clés</h4>
+      <ul class="perso-list">
+        <li><b>ONU (1945)</b><span>Organisation visant à maintenir la paix et la sécurité collective</span></li>
+        <li><b>OTAN</b><span>Alliance militaire entre pays occidentaux pour la défense collective</span></li>
+        <li><b>Journée défense et citoyenneté</b><span>Étape du parcours citoyen pour tous les jeunes Français</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Défense nationale</dt><dd>ensemble des moyens pour protéger le territoire et la population</dd>
+        <dt>Sécurité collective</dt><dd>coopération entre États pour prévenir les conflits et menaces communes</dd>
+        <dt>Armée professionnelle</dt><dd>en France depuis 1996, fin de la conscription obligatoire</dd>
+        <dt>Terrorisme</dt><dd>violence visant à semer la peur pour des fins politiques ou idéologiques</dd>
+        <dt>Cybersécurité</dt><dd>protection contre les attaques informatiques visant États ou citoyens</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Les acteurs de la sécurité</b> : armée, police, mais aussi citoyens (gestes de premiers secours, vigilance).</li>
+      <li><b>Le rôle de la France dans la sécurité collective</b> : membre de l'ONU et de l'OTAN, opérations extérieures.</li>
+      <li><b>Les nouvelles menaces</b> : terrorisme, cyberattaques — comprendre pourquoi la défense évolue.</li>
+      <li><b>Le parcours citoyen du jeune Français</b> : recensement, journée défense et citoyenneté.</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    La défense nationale vise à protéger le territoire, la population et les intérêts de la France, en mobilisant l'armée, mais aussi la police et l'ensemble des citoyens. Elle s'inscrit dans un cadre de sécurité collective, à travers des organisations comme l'ONU ou l'OTAN, qui visent à prévenir les conflits entre États. Face à de nouvelles menaces comme le terrorisme ou la cybercriminalité, la défense évolue et implique désormais davantage chaque citoyen, notamment via le parcours citoyen mis en place dès le collège.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+<!-- EMC 3 -->
+<article class="fiche emc" id="emc-3">
+  <div class="fiche-head">
+    <span class="tag">EMC</span>
+    <div>
+      <h3>Citoyenneté, médias et information</h3>
+      <span class="annees">Esprit critique, info et désinformation</span>
+    </div>
+  </div>
+
+  <div class="bloc-grid">
+    <div class="card">
+      <h4>Repères clés</h4>
+      <ul class="perso-list">
+        <li><b>1881</b><span>Loi sur la liberté de la presse en France</span></li>
+        <li><b>Réseaux sociaux</b><span>Nouveaux canaux d'information, mais aussi de désinformation</span></li>
+        <li><b>CLEMI</b><span>Organisme d'éducation aux médias et à l'information en France</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Vocabulaire</h4>
+      <dl class="voc-list">
+        <dt>Liberté de la presse</dt><dd>droit d'informer librement, encadré par la loi</dd>
+        <dt>Désinformation / fake news</dt><dd>diffusion volontaire de fausses informations</dd>
+        <dt>Esprit critique</dt><dd>capacité à analyser et vérifier une information avant de la croire</dd>
+        <dt>Source</dt><dd>origine d'une information, à identifier pour en évaluer la fiabilité</dd>
+        <dt>Pluralisme des médias</dt><dd>diversité des sources d'information garantissant le débat démocratique</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="card pareto-card">
+    <h4>Le 20% qui rapporte 80% des points</h4>
+    <ol>
+      <li><b>Distinguer information et désinformation</b> dans un document — exercice très fréquent à l'épreuve.</li>
+      <li><b>Connaître les critères de fiabilité d'une source</b> : auteur, date, recoupement avec d'autres sources.</li>
+      <li><b>Comprendre l'enjeu démocratique des médias</b> : liberté de la presse, pluralisme, rôle dans le débat public.</li>
+      <li><b>Savoir illustrer avec un exemple concret</b> (réseaux sociaux, rumeur, vérification d'une information).</li>
+    </ol>
+  </div>
+
+  <div class="bilan">
+    <span class="bilan-label">Résumé bilan</span>
+    Dans une démocratie, la liberté de la presse, garantie en France depuis la loi de 1881, et le pluralisme des médias permettent aux citoyens de s'informer et de débattre librement. Mais le développement des réseaux sociaux a aussi facilité la diffusion de fausses informations, ce qui rend indispensable l'éducation à l'esprit critique : savoir identifier une source fiable, recouper les informations et distinguer un fait d'une opinion sont devenus des compétences citoyennes essentielles.
+  </div>
+
+  <a class="back-top" href="#sommaire">↑ retour au sommaire</a>
+</article>
+
+</div>
+
+<footer>
+  Fiches de révision Brevet — Histoire · Géographie · EMC<br>
+  Méthode Pareto : 20% des connaissances pour 80% des points à l'épreuve.
+</footer>
+
+<script>
+  // mise en surbrillance de l'onglet actif selon la section visible
+  const tabs = document.querySelectorAll('nav.tabs a');
+  const sections = ['sommaire','hist-1','geo-1','emc-1'].map(id => document.getElementById(id));
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 100) current = s; });
+    tabs.forEach(t => t.classList.remove('active'));
+    const match = [...tabs].find(t => t.getAttribute('href') === '#' + current.id);
+    if (match) match.classList.add('active');
+  });
+</script>
+
+</body>
+</html>
